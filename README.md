@@ -11,9 +11,9 @@
 <p>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0A0D16?style=for-the-badge&logo=windows&logoColor=38BDF8" alt="Windows x64" />
   <a href="https://github.com/AtomShow274/Aether-Releases/releases/latest">
-    <img src="https://img.shields.io/github/v/release/AtomShow274/Aether-Releases?style=for-the-badge&label=Версия&color=7E22CE&labelColor=0A0D16" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/AtomShow274/Aether-Releases?style=for-the-badge&label=Version&color=7E22CE&labelColor=0A0D16" alt="Latest Release" />
   </a>
-  <a href="https://t.me/AetherSubscribe">
+  <a href="https://t.me/ТВОЙ_TELEGRAM_НИК">
     <img src="https://img.shields.io/badge/Telegram-Подписка%20и%20поддержка-0284C7?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
   </a>
 </p>
