@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="AETHER — DPI Bypass, AI Proxy & VPN" width="100%" />
+<img src="assets/banner.jpeg" alt="AETHER — DPI Bypass, AI Proxy & VPN" width="100%" />
 
 <br />
 
