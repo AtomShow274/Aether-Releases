@@ -10,16 +10,16 @@
 
 <p>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0A0D16?style=for-the-badge&logo=windows&logoColor=38BDF8" alt="Windows x64" />
-  <a href="https://github.com/ТВОЙ_GITHUB_НИК/Aether-Releases/releases/latest">
-    <img src="https://img.shields.io/github/v/release/ТВОЙ_GITHUB_НИК/Aether-Releases?style=for-the-badge&label=Версия&color=7E22CE&labelColor=0A0D16" alt="Latest Release" />
+  <a href="https://github.com/AtomShow274/Aether-Releases/releases/latest">
+    <img src="https://img.shields.io/github/v/release/AtomShow274/Aether-Releases?style=for-the-badge&label=Версия&color=7E22CE&labelColor=0A0D16" alt="Latest Release" />
   </a>
-  <a href="https://t.me/ТВОЙ_TELEGRAM_НИК">
+  <a href="https://t.me/AetherSubscribe">
     <img src="https://img.shields.io/badge/Telegram-Подписка%20и%20поддержка-0284C7?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
   </a>
 </p>
 
 <h3>
-  <a href="https://github.com/ТВОЙ_GITHUB_НИК/Aether-Releases/releases/latest/download/Aether_Setup.exe">
+  <a href="https://github.com/AtomShow274/Aether-Releases/releases/latest/download/Aether_Setup.exe">
     ⬇️ Скачать Aether_Setup.exe (Windows 64-bit)
   </a>
 </h3>
@@ -81,7 +81,7 @@
 | Полный VPN на весь ПК (Германия, Нидерланды, Финляндия, Польша) | — | — | ✅ |
 
 **Как активировать подписку:**
-1. Напишите в Telegram: **[@ТВОЙ_TELEGRAM_НИК](https://t.me/ТВОЙ_TELEGRAM_НИК)** для получения ключа **PRO** или **ULTRA**.
+1. Напишите в Telegram: **[@AetherSubscribe](https://t.me/AetherSubscribe)** для получения ключа **PRO** или **ULTRA**.
 2. Откройте **AETHER** и нажмите на бейдж **`FREE`** в верхней шапке окна.
 3. Вставьте ключ формата `AETHER-XXXX-XXXX-XXXX` и нажмите **«Активировать ключ»**.
 
@@ -89,7 +89,7 @@
 
 ## 🚀 Установка и первый запуск
 
-1. Скачайте актуальный установщик [**`Aether_Setup.exe`**](https://github.com/ТВОЙ_GITHUB_НИК/Aether-Releases/releases/latest/download/Aether_Setup.exe) из раздела **Releases**.
+1. Скачайте актуальный установщик [**`Aether_Setup.exe`**](https://github.com/AtomShow274/Aether-Releases/releases/latest/download/Aether_Setup.exe) из раздела **Releases**.
 2. Запустите установщик от имени администратора и следуйте шагам мастера *(если Windows SmartScreen покажет предупреждение о неизвестном издателе — нажмите «Подробнее» → «Выполнить в любом случае»)*.
 3. Запустите **AETHER**, отметьте галочками нужные сервисы справа и нажмите **«ПОДКЛЮЧИТЬ»**.
 
@@ -124,5 +124,5 @@
 ---
 
 <div align="center">
-  <sub>Сделано для быстрого и свободного интернета · <a href="https://t.me/ТВОЙ_TELEGRAM_НИК">Связаться в Telegram</a></sub>
+  <sub>Сделано для быстрого и свободного интернета · <a href="https://t.me/AetherSubscribe">Связаться в Telegram</a></sub>
 </div>
