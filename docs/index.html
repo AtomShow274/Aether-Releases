@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AETHER · Подключение iPhone (iOS)</title>
+<meta name="theme-color" content="#0A0D16" />
+<style>
+  :root {
+    --bg: #080c16;
+    --card: rgba(15, 22, 41, 0.92);
+    --card-2: rgba(22, 31, 56, 0.78);
+    --border: #223052;
+    --accent: #38bdf8;
+    --accent-2: #2563eb;
+    --pro: #a855f7;
+    --ultra: #f59e0b;
+    --ok: #22c55e;
+    --danger: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.22), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.18), transparent 45%),
+      linear-gradient(155deg, #090d18 0%, #0f162b 55%, #070a12 100%);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px 36px;
+  }
+  .shell { width: 100%; max-width: 440px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.08) inset;
+    backdrop-filter: blur(14px);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .brand-name { font-size: 18px; font-weight: 800; letter-spacing: 0.8px; }
+  .ver { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #172554; color: #7dd3fc; border: 1px solid #2563eb;
+  }
+  .pill.pro { background: #2e1065; color: #d8b4fe; border-color: var(--pro); }
+  .pill.ultra { background: #3b2406; color: #fde047; border-color: var(--ultra); }
+  .subtitle {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+  label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin: 0 0 6px 2px;
+    text-transform: uppercase;
+  }
+  .key-input {
+    width: 100%;
+    background: #090e1c;
+    border: 1.4px solid var(--border);
+    border-radius: 13px;
+    padding: 13px 14px;
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .key-input:focus { border-color: var(--accent); }
+  .btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.12s, filter 0.15s, border-color 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary {
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    border-color: #38bdf8;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+  }
+  .btn.happ {
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    border-color: #34d399;
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(16, 185, 129, 0.32);
+    font-size: 15.5px;
+    padding: 15px 16px;
+  }
+  .btn.ghost { font-size: 13px; padding: 11px 12px; font-weight: 600; color: #cbd5e1; }
+  .btn:disabled { opacity: 0.5; pointer-events: none; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .error-box {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: rgba(127, 29, 29, 0.38);
+    border: 1px solid rgba(239, 68, 68, 0.7);
+    color: #fecaca;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .timer-box {
+    margin: 14px 0 16px;
+    padding: 16px 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(16, 26, 52, 0.9), rgba(10, 15, 30, 0.95));
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    text-align: center;
+  }
+  .timer-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .timer-value {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 23px;
+    font-weight: 800;
+    color: #7dd3fc;
+    letter-spacing: 0.6px;
+  }
+  .timer-value.forever { color: #34d399; font-size: 20px; }
+  .timer-value.warn { color: #fbbf24; }
+  .timer-value.expired { color: #f87171; }
+  .tier-desc {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .steps {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(34, 48, 82, 0.75);
+  }
+  .steps-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+  }
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 9px;
+    font-size: 12.8px;
+    color: #cbd5e1;
+    line-height: 1.42;
+  }
+  .num {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .footer {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; border: 1px solid var(--accent); color: #fff;
+    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="card">
+    <div class="head">
+      <div class="brand">
+        <div class="dot"></div>
+        <span class="brand-name">AETHER</span>
+        <span class="ver">v2.6 · iOS</span>
+      </div>
+      <span id="tierPill" class="pill">iPhone / iPad</span>
+    </div>
+
+    <!-- Экран ввода ключа -->
+    <div id="inputSection">
+      <p class="subtitle">
+        Введите ваш ключ подписки <b>PRO</b> или <b>ULTRA</b>, чтобы подключить серверы AETHER на iPhone через приложение <b>Happ</b> в одно нажатие.
+      </p>
+
+      <label for="keyInput">Ключ активации</label>
+      <input id="keyInput" class="key-input" placeholder="AETHER-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" />
+
+      <div id="errorBox" class="error-box"></div>
+
+      <button id="checkBtn" class="btn primary" style="margin-top: 12px;" onclick="verifyKey()">
+        Проверить и подключить
+      </button>
+    </div>
+
+    <!-- Экран активной подписки -->
+    <div id="activeSection" class="hidden">
+      <div class="timer-box">
+        <div class="timer-label">Подписка закончится через:</div>
+        <div id="liveTimer" class="timer-value">—</div>
+        <div id="tierDesc" class="tier-desc"></div>
+      </div>
+
+      <a id="happBtn" class="btn happ" href="#">
+        ⚡ Подключить в Happ (1 тап)
+      </a>
+
+      <div class="row-2">
+        <button class="btn ghost" onclick="copySubUrl()">📋 Скопировать ссылку</button>
+        <a class="btn ghost" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
+          📥 Скачать Happ
+        </a>
+      </div>
+
+      <button class="btn ghost" style="margin-top: 10px; opacity: 0.75;" onclick="changeKey()">
+        Сменить ключ активации
+      </button>
+    </div>
+
+    <!-- Инструкция -->
+    <div class="steps">
+      <div class="steps-title">Как подключить за 30 секунд</div>
+      <div class="step">
+        <span class="num">1</span>
+        <span>Установите бесплатное приложение <b>Happ — Proxy Utility</b> из App Store (кнопка выше).</span>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <span>Нажмите <b>«Подключить в Happ»</b> (или скопируйте ссылку → в Happ нажмите <b>+</b> → <b>Вставить из буфера</b>).</span>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <span>Выберите сервер из списка (США для нейросетей или Европу) и нажмите большую кнопку включения.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Нужен ключ или продление? <a id="supportLink" href="https://t.me/ТВОЙ_НИК" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const API_URL = "https://functions.yandexcloud.net/d4e3ltru3kpribnbdqtm";
+const SUPPORT_TG = "https://t.me/AetherSubscribe"; // Впиши свой Telegram
+
+let activeKey = "";
+let activeExpiresAt = null;
+let serverOffsetMs = 0;
+
+document.getElementById("supportLink").href = SUPPORT_TG;
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function buildSubUrl(key) {
+  return `${API_URL}?p=/api/sub&key=${encodeURIComponent(key)}`;
+}
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+
+function renderCountdown() {
+  if (!activeKey) return;
+  const el = document.getElementById("liveTimer");
+
+  if (!activeExpiresAt) {
+    el.textContent = "∞ Бессрочно";
+    el.className = "timer-value forever";
+    return;
+  }
+
+  const diffMs = Date.parse(activeExpiresAt) - (Date.now() + serverOffsetMs);
+  if (Number.isNaN(diffMs) || diffMs <= 0) {
+    el.textContent = "Подписка истекла";
+    el.className = "timer-value expired";
+    return;
+  }
+
+  const totalSec = Math.floor(diffMs / 1000);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+
+  el.textContent = d > 0 ? `${d}д ${pad2(h)}:${pad2(m)}:${pad2(s)}` : `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+  el.className = d < 3 ? "timer-value warn" : "timer-value";
+}
+
+async function verifyKey(presetKey = null) {
+  const inp = document.getElementById("keyInput");
+  const errBox = document.getElementById("errorBox");
+  const btn = document.getElementById("checkBtn");
+
+  const key = (presetKey ?? inp.value).trim().toUpperCase();
+  errBox.style.display = "none";
+
+  if (!key) {
+    errBox.textContent = "Введите ключ формата AETHER-XXXX-XXXX-XXXX.";
+    errBox.style.display = "block";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Проверяю ключ...";
+
+  try {
+    const resp = await fetch(`${API_URL}?p=${encodeURIComponent("/api/activate")}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, platform: "iOS", checkOnly: true })
+    });
+    const data = await resp.json();
+
+    if (!resp.ok || !data.ok) {
+      throw new Error(data.error || "Ключ не найден или неактивен");
+    }
+
+    if (data.tier !== "pro" && data.tier !== "ultra") {
+      throw new Error("Подписка iOS доступна на тарифах PRO и ULTRA.");
+    }
+
+    activeKey = key;
+    activeExpiresAt = data.expiresAt || null;
+    if (data.serverNowUtc) {
+      serverOffsetMs = Date.parse(data.serverNowUtc) - Date.now();
+    }
+
+    localStorage.setItem("aether_ios_key", key);
+
+    const pill = document.getElementById("tierPill");
+    if (data.tier === "ultra") {
+      pill.textContent = "★ ULTRA";
+      pill.className = "pill ultra";
+      document.getElementById("tierDesc").textContent = "Доступны AI-серверы США + 4 страны Европы (DE, NL, FI, PL)";
+    } else {
+      pill.textContent = "PRO";
+      pill.className = "pill pro";
+      document.getElementById("tierDesc").textContent = "Доступны выделенные AI-серверы США (ChatGPT, Claude, Gemini, TG)";
+    }
+
+    const subUrl = buildSubUrl(key);
+    document.getElementById("happBtn").href = `happ://add/${subUrl}`;
+
+    document.getElementById("inputSection").classList.add("hidden");
+    document.getElementById("activeSection").classList.remove("hidden");
+    renderCountdown();
+  } catch (e) {
+    errBox.textContent = e.message || "Не удалось связаться с сервером";
+    errBox.style.display = "block";
+    document.getElementById("inputSection").classList.remove("hidden");
+    document.getElementById("activeSection").classList.add("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Проверить и подключить";
+  }
+}
+
+function copySubUrl() {
+  if (!activeKey) return;
+  const url = buildSubUrl(activeKey);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => toast("Ссылка для Happ скопирована!"));
+  } else {
+    prompt("Скопируйте ссылку подписки:", url);
+  }
+}
+
+function changeKey() {
+  localStorage.removeItem("aether_ios_key");
+  activeKey = "";
+  activeExpiresAt = null;
+  document.getElementById("tierPill").textContent = "iPhone / iPad";
+  document.getElementById("tierPill").className = "pill";
+  document.getElementById("activeSection").classList.add("hidden");
+  document.getElementById("inputSection").classList.remove("hidden");
+  document.getElementById("keyInput").focus();
+}
+
+document.getElementById("keyInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") verifyKey();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  setInterval(renderCountdown, 1000);
+  const urlKey = new URLSearchParams(window.location.search).get("key");
+  const savedKey = localStorage.getItem("aether_ios_key");
+  const initial = (urlKey || savedKey || "").trim().toUpperCase();
+  if (initial) {
+    document.getElementById("keyInput").value = initial;
+    verifyKey(initial);
+  }
+});
+</script>
+</body>
+</html>
