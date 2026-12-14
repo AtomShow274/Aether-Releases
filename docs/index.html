@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>AETHER · Подключение iPhone (iOS)</title>
+<title>AETHER · Подключение устройства</title>
 <meta name="theme-color" content="#0A0D16" />
 <style>
   :root {
     --bg: #080c16;
-    --card: rgba(15, 22, 41, 0.92);
+    --card: rgba(15, 22, 41, 0.93);
     --card-2: rgba(22, 31, 56, 0.78);
     --border: #223052;
     --accent: #38bdf8;
-    --accent-2: #2563eb;
     --pro: #a855f7;
     --ultra: #f59e0b;
     --ok: #22c55e;
@@ -35,7 +34,7 @@
     justify-content: center;
     padding: 20px 14px 36px;
   }
-  .shell { width: 100%; max-width: 440px; }
+  .shell { width: 100%; max-width: 450px; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -48,7 +47,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
   .dot {
@@ -119,16 +118,24 @@
     color: #fff;
     box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
   }
+  .btn.purple {
+    background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
+    border-color: #a855f7;
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(126, 34, 206, 0.35);
+    font-size: 15px;
+    padding: 14px 16px;
+  }
   .btn.happ {
     background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     border-color: #34d399;
     color: #fff;
     box-shadow: 0 8px 26px rgba(16, 185, 129, 0.32);
-    font-size: 15.5px;
-    padding: 15px 16px;
+    font-size: 15px;
+    padding: 14px 16px;
   }
-  .btn.ghost { font-size: 13px; padding: 11px 12px; font-weight: 600; color: #cbd5e1; }
-  .btn:disabled { opacity: 0.5; pointer-events: none; }
+  .btn.ghost { font-size: 12.8px; padding: 11px 12px; font-weight: 600; color: #cbd5e1; }
+  .btn.disabled, .btn:disabled { opacity: 0.48; pointer-events: none; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .error-box {
     display: none;
@@ -142,65 +149,127 @@
     line-height: 1.4;
   }
   .timer-box {
-    margin: 14px 0 16px;
-    padding: 16px 14px;
+    margin: 12px 0 16px;
+    padding: 15px 14px;
     border-radius: 16px;
     background: linear-gradient(160deg, rgba(16, 26, 52, 0.9), rgba(10, 15, 30, 0.95));
     border: 1px solid rgba(56, 189, 248, 0.32);
     text-align: center;
   }
-  .timer-label {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
+  .timer-label { font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
   .timer-value {
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
     color: #7dd3fc;
     letter-spacing: 0.6px;
   }
-  .timer-value.forever { color: #34d399; font-size: 20px; }
+  .timer-value.forever { color: #34d399; font-size: 19px; }
   .timer-value.warn { color: #fbbf24; }
   .timer-value.expired { color: #f87171; }
-  .tier-desc {
-    margin-top: 8px;
-    font-size: 12px;
-    color: #cbd5e1;
+  .tier-desc { margin-top: 7px; font-size: 12px; color: #cbd5e1; }
+  .rec-box {
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(46, 16, 101, 0.35), rgba(15, 23, 42, 0.85));
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    margin-bottom: 12px;
   }
+  .rec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .rec-title { font-size: 14px; font-weight: 700; color: #fff; }
+  .rec-badge {
+    font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    background: rgba(168, 85, 247, 0.25); color: #e9d5ff; border: 1px solid #a855f7;
+    letter-spacing: 0.4px;
+  }
+  .rec-note {
+    font-size: 12.2px; color: #cbd5e1; line-height: 1.42; margin: 0 0 12px;
+  }
+  details.alt-box {
+    border: 1px solid rgba(34, 48, 82, 0.9);
+    background: rgba(10, 15, 30, 0.6);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-top: 10px;
+  }
+  details.alt-box summary {
+    cursor: pointer;
+    font-size: 12.8px;
+    font-weight: 600;
+    color: #94a3b8;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.alt-box summary::-webkit-details-marker { display: none; }
+  details.alt-box summary::after { content: "▾"; color: var(--accent); font-size: 13px; }
+  details.alt-box[open] summary { color: #e2e8f0; margin-bottom: 12px; }
+  details.alt-box[open] summary::after { content: "▴"; }
   .steps {
-    margin-top: 18px;
-    padding-top: 16px;
+    margin-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid rgba(34, 48, 82, 0.75);
   }
   .steps-title {
-    font-size: 11px;
+    font-size: 10.8px;
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
   .step {
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    margin-bottom: 9px;
-    font-size: 12.8px;
+    margin-bottom: 8px;
+    font-size: 12.6px;
     color: #cbd5e1;
     line-height: 1.42;
   }
   .num {
-    width: 20px; height: 20px; flex-shrink: 0;
+    width: 19px; height: 19px; flex-shrink: 0;
     border-radius: 50%;
     background: rgba(56, 189, 248, 0.16);
     border: 1px solid rgba(56, 189, 248, 0.45);
     color: #7dd3fc;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     display: flex; align-items: center; justify-content: center;
     margin-top: 1px;
+  }
+  .os-switch {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(34, 48, 82, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .os-switch span { font-size: 11px; color: #64748b; }
+  .os-pills { display: flex; gap: 5px; }
+  .os-btn {
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.8);
+    color: #94a3b8;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .os-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: #e0f2fe;
   }
   .footer {
     margin-top: 14px;
@@ -228,15 +297,15 @@
       <div class="brand">
         <div class="dot"></div>
         <span class="brand-name">AETHER</span>
-        <span class="ver">v2.6 · iOS</span>
+        <span id="osLabel" class="ver">v2.6</span>
       </div>
-      <span id="tierPill" class="pill">iPhone / iPad</span>
+      <span id="tierPill" class="pill">Портал</span>
     </div>
 
-    <!-- Экран ввода ключа -->
+    <!-- Ввод ключа -->
     <div id="inputSection">
       <p class="subtitle">
-        Введите ваш ключ подписки <b>PRO</b> или <b>ULTRA</b>, чтобы подключить серверы AETHER на iPhone через приложение <b>Happ</b> в одно нажатие.
+        Введите ваш ключ подписки <b>PRO</b> или <b>ULTRA</b> — мы автоматически подберём лучший способ подключения для вашего устройства.
       </p>
 
       <label for="keyInput">Ключ активации</label>
@@ -245,11 +314,11 @@
       <div id="errorBox" class="error-box"></div>
 
       <button id="checkBtn" class="btn primary" style="margin-top: 12px;" onclick="verifyKey()">
-        Проверить и подключить
+        Проверить ключ
       </button>
     </div>
 
-    <!-- Экран активной подписки -->
+    <!-- Активная подписка -->
     <div id="activeSection" class="hidden">
       <div class="timer-box">
         <div class="timer-label">Подписка закончится через:</div>
@@ -257,36 +326,98 @@
         <div id="tierDesc" class="tier-desc"></div>
       </div>
 
-      <a id="happBtn" class="btn happ" href="#">
-        ⚡ Подключить в Happ (1 тап)
-      </a>
-
-      <div class="row-2">
-        <button class="btn ghost" onclick="copySubUrl()">📋 Скопировать ссылку</button>
-        <a class="btn ghost" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
-          📥 Скачать Happ
+      <!-- 1. ВЕТКА iOS (iPhone / iPad) — только Happ, чтобы не было путаницы -->
+      <div id="viewIos" class="hidden">
+        <a id="happBtnIos" class="btn happ" href="#">
+          ⚡ Подключить в Happ (1 тап)
         </a>
+        <div class="row-2">
+          <button class="btn ghost" onclick="copySubUrl()">📋 Ссылка подписки</button>
+          <a class="btn ghost" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
+            📥 Скачать Happ
+          </a>
+        </div>
+        <div class="steps">
+          <div class="steps-title">Подключение на iPhone за 30 секунд</div>
+          <div class="step"><span class="num">1</span><span>Установите <b>Happ — Proxy Utility</b> из App Store (кнопка выше).</span></div>
+          <div class="step"><span class="num">2</span><span>Нажмите <b>«Подключить в Happ»</b> (или скопируйте ссылку → в Happ нажмите <b>+</b> → <b>Вставить из буфера</b>).</span></div>
+          <div class="step"><span class="num">3</span><span>Выберите нужный сервер и нажмите большую кнопку включения.</span></div>
+        </div>
       </div>
 
-      <button class="btn ghost" style="margin-top: 10px; opacity: 0.75;" onclick="changeKey()">
+      <!-- 2. ВЕТКА Android — в приоритете AETHER APK + альтернатива через Happ -->
+      <div id="viewAndroid" class="hidden">
+        <div class="rec-box">
+          <div class="rec-head">
+            <span class="rec-title">Приложение AETHER Android</span>
+            <span class="rec-badge">РЕКОМЕНДУЕМ</span>
+          </div>
+          <p class="rec-note">
+            Гибридный DPI-обход YouTube и Discord на полной скорости провайдера + выделенные AI-серверы, темы и живой статус сервисов.
+          </p>
+          <a id="androidApkBtn" class="btn purple" href="#">
+            ⬇️ Скачать AETHER (Android .apk)
+          </a>
+          <button class="btn ghost" style="margin-top: 8px;" onclick="copyLicenseKey()">
+            🔑 Скопировать ключ активации
+          </button>
+        </div>
+
+        <details id="androidHappDetails" class="alt-box">
+          <summary>Или подключить через Happ (без нашего приложения)</summary>
+          <a id="happBtnAndroid" class="btn happ" href="#">
+            ⚡ Подключить в Happ (1 тап)
+          </a>
+          <div class="row-2">
+            <button class="btn ghost" onclick="copySubUrl()">📋 Ссылка подписки</button>
+            <a class="btn ghost" href="https://github.com/Happ-proxy/happ-android/releases/latest" target="_blank" rel="noopener">
+              📥 Happ (GitHub APK)
+            </a>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. ВЕТКА Windows / ПК -->
+      <div id="viewDesktop" class="hidden">
+        <div class="rec-box">
+          <div class="rec-head">
+            <span class="rec-title">Приложение AETHER для Windows</span>
+            <span class="rec-badge">РЕКОМЕНДУЕМ</span>
+          </div>
+          <p class="rec-note">
+            DPI-обход без падения скорости, точечный AI-прокси, полный VPN, работа в трее и автообновления.
+          </p>
+          <a id="winExeBtn" class="btn primary" href="https://github.com/AtomShow274/Aether-Releases/releases/latest/download/Aether_Setup.exe">
+            ⬇️ Скачать Aether_Setup.exe (Windows)
+          </a>
+          <button class="btn ghost" style="margin-top: 8px;" onclick="copyLicenseKey()">
+            🔑 Скопировать ключ активации
+          </button>
+        </div>
+
+        <details class="alt-box">
+          <summary>Подключить без установки AETHER (через Happ / v2RayTun)</summary>
+          <a id="happBtnDesktop" class="btn happ" href="#">
+            ⚡ Открыть в Happ
+          </a>
+          <button class="btn ghost" style="margin-top: 8px;" onclick="copySubUrl()">
+            📋 Скопировать ссылку подписки
+          </button>
+        </details>
+      </div>
+
+      <button class="btn ghost" style="margin-top: 12px; opacity: 0.72;" onclick="changeKey()">
         Сменить ключ активации
       </button>
-    </div>
 
-    <!-- Инструкция -->
-    <div class="steps">
-      <div class="steps-title">Как подключить за 30 секунд</div>
-      <div class="step">
-        <span class="num">1</span>
-        <span>Установите бесплатное приложение <b>Happ — Proxy Utility</b> из App Store (кнопка выше).</span>
-      </div>
-      <div class="step">
-        <span class="num">2</span>
-        <span>Нажмите <b>«Подключить в Happ»</b> (или скопируйте ссылку → в Happ нажмите <b>+</b> → <b>Вставить из буфера</b>).</span>
-      </div>
-      <div class="step">
-        <span class="num">3</span>
-        <span>Выберите сервер из списка (США для нейросетей или Европу) и нажмите большую кнопку включения.</span>
+      <!-- Ненавязчивый ручной переключатель устройства -->
+      <div class="os-switch">
+        <span>Устройство:</span>
+        <div class="os-pills">
+          <button id="osBtnIos" class="os-btn" onclick="selectOs('ios')">iPhone</button>
+          <button id="osBtnAndroid" class="os-btn" onclick="selectOs('android')">Android</button>
+          <button id="osBtnDesktop" class="os-btn" onclick="selectOs('desktop')">Windows</button>
+        </div>
       </div>
     </div>
   </div>
@@ -300,13 +431,27 @@
 
 <script>
 const API_URL = "https://functions.yandexcloud.net/d4e3ltru3kpribnbdqtm";
-const SUPPORT_TG = "https://t.me/AetherSubscribe"; // Впиши свой Telegram
+const SUPPORT_TG = "https://t.me/ТВОЙ_НИК"; // Впиши свой Telegram
+const FALLBACK_WIN_URL = "https://github.com/AtomShow274/Aether-Releases/releases/latest/download/Aether_Setup.exe";
 
 let activeKey = "";
 let activeExpiresAt = null;
 let serverOffsetMs = 0;
+let currentOs = detectPlatform();
+let versionInfo = { version: "2.6", downloadUrl: FALLBACK_WIN_URL, androidVersion: "2.6", androidDownloadUrl: "" };
 
 document.getElementById("supportLink").href = SUPPORT_TG;
+
+function detectPlatform() {
+  const ua = navigator.userAgent || "";
+  if (/iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    return "ios";
+  }
+  if (/Android/i.test(ua)) {
+    return "android";
+  }
+  return "desktop";
+}
 
 function toast(msg) {
   const el = document.getElementById("toast");
@@ -318,6 +463,56 @@ function toast(msg) {
 
 function buildSubUrl(key) {
   return `${API_URL}?p=/api/sub&key=${encodeURIComponent(key)}`;
+}
+
+function selectOs(os) {
+  currentOs = os;
+  document.getElementById("viewIos").classList.toggle("hidden", os !== "ios");
+  document.getElementById("viewAndroid").classList.toggle("hidden", os !== "android");
+  document.getElementById("viewDesktop").classList.toggle("hidden", os !== "desktop");
+
+  document.getElementById("osBtnIos").classList.toggle("active", os === "ios");
+  document.getElementById("osBtnAndroid").classList.toggle("active", os === "android");
+  document.getElementById("osBtnDesktop").classList.toggle("active", os === "desktop");
+
+  const labelMap = { ios: "v2.6 · iOS", android: "v2.6 · Android", desktop: "v2.6 · Windows" };
+  document.getElementById("osLabel").textContent = labelMap[os] || "v2.6";
+}
+
+async function fetchVersionInfo() {
+  try {
+    const resp = await fetch(`${API_URL}?p=${encodeURIComponent("/api/version")}`);
+    const data = await resp.json();
+    if (data.ok) {
+      versionInfo = {
+        version: data.version || "2.6",
+        downloadUrl: data.downloadUrl || FALLBACK_WIN_URL,
+        androidVersion: data.androidVersion || "2.6",
+        androidDownloadUrl: (data.androidDownloadUrl || "").trim()
+      };
+    }
+  } catch {}
+  applyVersionLinks();
+}
+
+function applyVersionLinks() {
+  const winBtn = document.getElementById("winExeBtn");
+  winBtn.href = versionInfo.downloadUrl || FALLBACK_WIN_URL;
+  winBtn.textContent = `⬇️ Скачать Aether_Setup.exe (v${versionInfo.version})`;
+
+  const andBtn = document.getElementById("androidApkBtn");
+  const andDetails = document.getElementById("androidHappDetails");
+
+  if (versionInfo.androidDownloadUrl) {
+    andBtn.href = versionInfo.androidDownloadUrl;
+    andBtn.classList.remove("disabled");
+    andBtn.textContent = `⬇️ Скачать AETHER Android (v${versionInfo.androidVersion})`;
+  } else {
+    andBtn.removeAttribute("href");
+    andBtn.classList.add("disabled");
+    andBtn.textContent = `⏳ AETHER Android v${versionInfo.androidVersion} — скоро релиз`;
+    andDetails.open = true;
+  }
 }
 
 function pad2(n) { return String(n).padStart(2, "0"); }
@@ -370,7 +565,7 @@ async function verifyKey(presetKey = null) {
     const resp = await fetch(`${API_URL}?p=${encodeURIComponent("/api/activate")}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key, platform: "iOS", checkOnly: true })
+      body: JSON.stringify({ key, platform: currentOs, checkOnly: true })
     });
     const data = await resp.json();
 
@@ -379,7 +574,7 @@ async function verifyKey(presetKey = null) {
     }
 
     if (data.tier !== "pro" && data.tier !== "ultra") {
-      throw new Error("Подписка iOS доступна на тарифах PRO и ULTRA.");
+      throw new Error("Подписка доступна на тарифах PRO и ULTRA.");
     }
 
     activeKey = key;
@@ -388,24 +583,27 @@ async function verifyKey(presetKey = null) {
       serverOffsetMs = Date.parse(data.serverNowUtc) - Date.now();
     }
 
-    localStorage.setItem("aether_ios_key", key);
+    localStorage.setItem("aether_portal_key", key);
 
     const pill = document.getElementById("tierPill");
     if (data.tier === "ultra") {
       pill.textContent = "★ ULTRA";
       pill.className = "pill ultra";
-      document.getElementById("tierDesc").textContent = "Доступны AI-серверы США + 4 страны Европы (DE, NL, FI, PL)";
+      document.getElementById("tierDesc").textContent = "AI-серверы США + 4 страны Европы (DE, NL, FI, PL)";
     } else {
       pill.textContent = "PRO";
       pill.className = "pill pro";
-      document.getElementById("tierDesc").textContent = "Доступны выделенные AI-серверы США (ChatGPT, Claude, Gemini, TG)";
+      document.getElementById("tierDesc").textContent = "Выделенные AI-серверы США (ChatGPT, Claude, Gemini, TG)";
     }
 
-    const subUrl = buildSubUrl(key);
-    document.getElementById("happBtn").href = `happ://add/${subUrl}`;
+    const happDeepLink = `happ://add/${buildSubUrl(key)}`;
+    document.getElementById("happBtnIos").href = happDeepLink;
+    document.getElementById("happBtnAndroid").href = happDeepLink;
+    document.getElementById("happBtnDesktop").href = happDeepLink;
 
     document.getElementById("inputSection").classList.add("hidden");
     document.getElementById("activeSection").classList.remove("hidden");
+    selectOs(currentOs);
     renderCountdown();
   } catch (e) {
     errBox.textContent = e.message || "Не удалось связаться с сервером";
@@ -414,25 +612,33 @@ async function verifyKey(presetKey = null) {
     document.getElementById("activeSection").classList.add("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Проверить и подключить";
+    btn.textContent = "Проверить ключ";
+  }
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast(okMsg));
+  } else {
+    prompt("Скопируйте:", text);
   }
 }
 
 function copySubUrl() {
   if (!activeKey) return;
-  const url = buildSubUrl(activeKey);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => toast("Ссылка для Happ скопирована!"));
-  } else {
-    prompt("Скопируйте ссылку подписки:", url);
-  }
+  copyText(buildSubUrl(activeKey), "Ссылка подписки для Happ скопирована!");
+}
+
+function copyLicenseKey() {
+  if (!activeKey) return;
+  copyText(activeKey, "Ключ активации скопирован!");
 }
 
 function changeKey() {
-  localStorage.removeItem("aether_ios_key");
+  localStorage.removeItem("aether_portal_key");
   activeKey = "";
   activeExpiresAt = null;
-  document.getElementById("tierPill").textContent = "iPhone / iPad";
+  document.getElementById("tierPill").textContent = "Портал";
   document.getElementById("tierPill").className = "pill";
   document.getElementById("activeSection").classList.add("hidden");
   document.getElementById("inputSection").classList.remove("hidden");
@@ -444,9 +650,12 @@ document.getElementById("keyInput").addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
+  selectOs(currentOs);
+  fetchVersionInfo();
   setInterval(renderCountdown, 1000);
+
   const urlKey = new URLSearchParams(window.location.search).get("key");
-  const savedKey = localStorage.getItem("aether_ios_key");
+  const savedKey = localStorage.getItem("aether_portal_key");
   const initial = (urlKey || savedKey || "").trim().toUpperCase();
   if (initial) {
     document.getElementById("keyInput").value = initial;
